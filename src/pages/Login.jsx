@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ShieldCheck, Loader2 } from 'lucide-react'
+import { ShieldCheck, Loader2, Lock, Mail } from 'lucide-react'
 import adminApi from '../services/adminApi'
 import './Login.css'
 
@@ -21,7 +21,6 @@ export default function Login({ onLoginSuccess }) {
     setLoading(true)
     try {
       await adminApi.login(email, password)
-      // Confirm the token is valid and belongs to an admin
       const pingResult = await adminApi.ping()
       onLoginSuccess(pingResult)
     } catch (err) {
@@ -33,63 +32,93 @@ export default function Login({ onLoginSuccess }) {
   }
 
   return (
-    <div className="admin-login-page">
-      <div className="admin-login-card card">
-        <div className="admin-login-header">
-          <div className="admin-login-icon">
-            <ShieldCheck size={28} />
+    <div className="login-page">
+      <div className="login-container">
+        {/* Left brand area */}
+        <div className="login-brand-side">
+          <div className="login-brand-content">
+            <div className="login-brand-icon">
+              <ShieldCheck size={28} />
+            </div>
+            <h1 className="login-brand-title">KadaiGPT</h1>
+            <p className="login-brand-subtitle">Platform Administration</p>
+            <div className="login-brand-divider" />
+            <p className="login-brand-desc">
+              Manage stores, users, and subscriptions across the KadaiGPT platform.
+            </p>
           </div>
-          <h1>KadaiGPT Admin</h1>
-          <p className="text-secondary text-sm">Platform administration dashboard</p>
+          <div className="login-brand-footer">
+            <span>Secure admin access only</span>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label className="form-label" htmlFor="admin-email">Email</label>
-            <input
-              id="admin-email"
-              type="email"
-              className="form-input"
-              placeholder="admin@kadaigpt.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="username"
-              autoFocus
-              disabled={loading}
-            />
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="admin-password">Password</label>
-            <input
-              id="admin-password"
-              type="password"
-              className="form-input"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              disabled={loading}
-            />
-          </div>
-
-          {error && (
-            <div className="form-error" role="alert">
-              {error}
+        {/* Right form area */}
+        <div className="login-form-side">
+          <div className="login-form-content">
+            <div className="login-form-header">
+              <h2>Sign in</h2>
+              <p>Enter your admin credentials to continue</p>
             </div>
-          )}
 
-          <button type="submit" className="btn btn-primary admin-login-submit" disabled={loading}>
-            {loading ? (
-              <>
-                <Loader2 size={18} className="spin-icon" />
-                Signing in...
-              </>
-            ) : (
-              'Sign in'
-            )}
-          </button>
-        </form>
+            <form onSubmit={handleSubmit} noValidate>
+              <div className="login-field">
+                <label className="login-label" htmlFor="admin-email">
+                  Email address
+                </label>
+                <div className="login-input-wrapper">
+                  <Mail size={16} className="login-input-icon" />
+                  <input
+                    id="admin-email"
+                    type="email"
+                    className="login-input"
+                    placeholder="admin@kadaigpt.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="username"
+                    autoFocus
+                    disabled={loading}
+                  />
+                </div>
+              </div>
+
+              <div className="login-field">
+                <label className="login-label" htmlFor="admin-password">
+                  Password
+                </label>
+                <div className="login-input-wrapper">
+                  <Lock size={16} className="login-input-icon" />
+                  <input
+                    id="admin-password"
+                    type="password"
+                    className="login-input"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    disabled={loading}
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <div className="login-error" role="alert">
+                  {error}
+                </div>
+              )}
+
+              <button type="submit" className="login-submit" disabled={loading}>
+                {loading ? (
+                  <>
+                    <Loader2 size={16} className="spin-icon" />
+                    Signing in...
+                  </>
+                ) : (
+                  'Sign in'
+                )}
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
   )
