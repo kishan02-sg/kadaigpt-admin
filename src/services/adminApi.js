@@ -156,6 +156,22 @@ class AdminApiService {
     return this.request(`/admin/stores/${storeId}/activate`, { method: 'POST' })
   }
 
+  // ==================== SUBSCRIPTIONS ====================
+
+  async grantPlan(storeId, { tier, billing_cycle = 'monthly', reason = '' }) {
+    return this.request(`/admin/subscriptions/${storeId}/grant`, {
+      method: 'POST',
+      body: JSON.stringify({ tier, billing_cycle, reason }),
+    })
+  }
+
+  async cancelPlan(storeId, { reason = '' } = {}) {
+    return this.request(`/admin/subscriptions/${storeId}/cancel`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    })
+  }
+
   // ==================== USERS ====================
 
   async getUsers({ search = '', role = '', storeId = '', isActive = '', limit = 50, offset = 0 } = {}) {
